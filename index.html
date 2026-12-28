@@ -109,6 +109,10 @@ fieldset{border:0;margin:0;padding:0}
 #quickL button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 6px;border-radius:14px;background:var(--tint);font-size:15px;text-align:left}
 #quickL .ico{display:grid;width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:9px;color:#fff}#quickL .ico svg{width:19px;height:19px}
 .over{color:var(--bad)!important;font-weight:600}
+#pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#pad button{min-height:46px;font:600 24px/1 Outfit,system-ui,sans-serif;background:light-dark(#eef0f8,#232b5c);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#pad button:active{background:var(--tint)}#pad svg{width:26px;height:26px;margin:auto;display:block}
+#amt[readonly]{border:2px solid var(--act);outline:0;caret-color:transparent}
 #x,#shade,.tabs{display:none}
 </style>
 <main class="wrap">
@@ -124,8 +128,8 @@ fieldset{border:0;margin:0;padding:0}
     </section>
     <form id="add" class="sheet" novalidate aria-label="Spesa">
       <button type="button" id="x" aria-label="Chiudi">×</button>
-      <div id="quick" hidden><p>Le tue spese ripetute: un tocco e sono aggiunte</p><div class="chips" id="quickL"></div></div>
-      <label><span id="formTitle">Nuova spesa, in euro</span><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
+      <label><span id="formTitle">Nuova spesa (€)</span><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
+      <div id="quick" hidden><p>Spese ripetute: un tocco e sono aggiunte</p><div class="chips" id="quickL"></div></div>
       <fieldset><legend>Categoria</legend><div class="chips" id="cats"></div></fieldset>
       <fieldset class="chips" id="pays" aria-label="Pagamento"><label><input type="radio" name="pay" id="pay0" value="Carta"><span>Carta</span></label><label><input type="radio" name="pay" id="pay1" value="Contanti"><span>Contanti</span></label></fieldset>
       <details id="more"><summary>Nota, data, spesa fissa</summary><div>
@@ -135,7 +139,8 @@ fieldset{border:0;margin:0;padding:0}
       <label class="check"><input id="fixed" type="checkbox"><span>Spesa fissa, si ripete ogni mese</span></label>
       </div></details>
       <p id="err" role="alert" hidden></p>
-      <div class="acts"><button class="main" id="save">Aggiungi spesa</button><button type="button" id="cancel" hidden>Annulla</button></div>
+      <div id="foot"><div id="pad" role="group" aria-label="Tastierino per l'importo" hidden></div>
+      <div class="acts"><button class="main" id="save">Aggiungi spesa</button><button type="button" id="cancel" hidden>Annulla</button></div></div>
     </form>
   </div>
 
@@ -239,11 +244,19 @@ body{padding-bottom:96px}
 .seg{margin:4px auto 10px}[data-tab=cash] .seg,[data-tab=bk] .seg{display:none}
 .two{gap:36px;padding:28px 0}#cash,.list,#bk{padding-top:22px}
 body:not([data-tab=home]) [data-in=home],body:not([data-tab=list]) [data-in=list],body:not([data-tab=cash]) [data-in=cash],body:not([data-tab=bk]) [data-in=bk]{display:none!important}
-#add{position:fixed;z-index:6;left:0;right:0;bottom:0;max-height:94%;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;border:0;padding:16px 16px 0;visibility:hidden;transform:translateY(100%);transition:transform .22s ease-out,visibility .22s}
+#add{position:fixed;z-index:6;left:0;right:0;bottom:0;max-height:94%;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;border:0;padding:12px 16px 0;gap:12px;visibility:hidden;transform:translateY(100%);transition:transform .22s ease-out,visibility .22s}
 .open #add{visibility:visible;transform:none}
-#add .acts{position:sticky;bottom:0;background:var(--card);padding:10px 0 16px}
-#x{display:block;position:absolute;right:8px;top:6px;width:44px;padding:0;font-size:28px;color:var(--soft);z-index:1}
-#shade{display:block;position:fixed;inset:0;z-index:5;background:#0a1030a6;visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s}
+#foot{position:sticky;bottom:0;z-index:2;background:var(--card);margin:0 -16px;padding:4px 16px 0}#add .acts{padding:10px 0 16px}
+#more[open]~#foot #pad{display:none}
+#formTitle{font:600 20px/44px Outfit,system-ui,sans-serif;color:var(--ink);margin:0 48px 4px 0}
+#amt{height:60px}
+#cats{display:grid;grid-template-rows:repeat(2,44px);grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start;overflow-x:auto;margin:0 -16px;padding:3px 16px;scrollbar-width:none;scroll-padding:0 16px}
+#cats .new{height:44px}#cats legend,#add legend{margin-bottom:2px}
+#quick p{padding:0;margin-bottom:4px}#quickL{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}#quickL button{flex:none}
+#cats::-webkit-scrollbar,#quickL::-webkit-scrollbar{display:none}
+@media(max-height:700px){#quick p{display:none}#add{gap:8px}#pad button{min-height:40px}#amt{height:52px}#formTitle{line-height:36px;margin-bottom:2px}}
+#x{display:block;position:absolute;right:8px;top:12px;width:44px;padding:0;font-size:28px;color:var(--soft);z-index:1}
+#shade{display:block;position:fixed;inset:0;z-index:5;background:linear-gradient(#0a103000,#0a1030a6 110px);visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s}
 .open #shade{visibility:visible;opacity:1}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;position:fixed;z-index:4;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 4px 8px}
 .tabs button{display:grid;justify-items:center;gap:2px;font-size:13px;line-height:1.2;padding:6px 0;color:var(--soft)}
@@ -564,8 +577,28 @@ function drawCats(){
   if(l.includes(keepC))setCat(keepC);
   $('newCat').onclick=()=>catOpen(null,true);
 }
+/* Tastierino: su schermi touch sostituisce la tastiera del telefono, che copriva mezzo modulo */
+let fresh=false;
+const touch=matchMedia('(max-width:760px) and (pointer:coarse)');
+$('pad').innerHTML=['1','2','3','4','5','6','7','8','9',',','0','<'].map(k=>k==='<'?'<button type="button" data-p="<" aria-label="Cancella l\'ultima cifra"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5"/></svg></button>':`<button type="button" data-p="${k}"${k===','?' aria-label="Virgola"':''}>${k}</button>`).join('');
+const padOn=()=>{$('pad').hidden=!touch.matches;$('amt').readOnly=touch.matches};
+padOn();touch.addEventListener('change',padOn);
+function key(k){
+  let v=$('amt').value.replace(/\./g,'');
+  if(k==='<')v=v.slice(0,-1);
+  else{
+    if(fresh)v='';
+    if(k===','){if(v.includes(','))return;v=(v||'0')+','}
+    else{const[i,d]=v.split(',');if(d!==undefined?d.length>1:i.length>6)return;v=v==='0'?k:v+k}
+  }
+  fresh=false;$('amt').value=v;fail();$('amt').dispatchEvent(new Event('input',{bubbles:true}));
+}
+$('pad').onclick=e=>{const b=e.target.closest('[data-p]');if(b)key(b.dataset.p)};
+$('amt').onclick=()=>{if($('amt').readOnly)$('more').open=false};
+$('amt').onkeydown=e=>{if(!$('amt').readOnly)return;const k={Backspace:'<','.':','}[e.key]||e.key;if(/^[0-9,<]$/.test(k)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();key(k)}else if(e.key==='Enter'){e.preventDefault();$('add').requestSubmit()}};
 const getCat=()=>document.querySelector('[name=cat]:checked')?.value||'Altro';
-const setCat=c=>{const l=[...document.querySelectorAll('[name=cat]')];(l.find(e=>e.value===c)||l.find(e=>e.value==='Altro')).checked=true};
+const setCat=c=>{const l=[...document.querySelectorAll('[name=cat]')];(l.find(e=>e.value===c)||l.find(e=>e.value==='Altro')).checked=true;showCat()};
+function showCat(){const e=document.querySelector('[name=cat]:checked')?.parentNode,b=$('cats');if(e&&b.scrollWidth>b.clientWidth){const x=e.getBoundingClientRect(),y=b.getBoundingClientRect();if(x.left<y.left+16||x.right>y.right-16)b.scrollLeft+=x.left-y.left-16}}
 drawCats();
 const getPay=()=>document.querySelector('[name=pay]:checked')?.value||'';
 const setPay=v=>PAYS.forEach((k,i)=>$('pay'+i).checked=k===v);
@@ -574,7 +607,7 @@ setPay(lastPay());
 const dateBox=()=>{$('dateBox').hidden=$('when').value!=='x'};
 const fail=t=>{$('err').textContent=t||'';$('err').hidden=!t};
 function formMode(id){
-  editing=id;$('formTitle').textContent=id?'Modifica spesa, in euro':'Nuova spesa, in euro';
+  editing=id;fresh=!!id;$('formTitle').textContent=id?'Modifica spesa (€)':'Nuova spesa (€)';
   $('quick').hidden=!!id||!quick.length;$('save').textContent=id?'Salva modifiche':'Aggiungi spesa';$('cancel').hidden=!id;
 }
 const phone=matchMedia('(max-width:760px)');
@@ -584,7 +617,7 @@ function sheet(on){
   const was=document.body.classList.contains('open');on=on&&phone.matches;
   document.body.classList.toggle('open',on);
   document.querySelectorAll('#top,#tabs,#sum,main>:not(.hero)').forEach(e=>e.inert=on);
-  if(on){$('add').setAttribute('role','dialog');$('add').setAttribute('aria-modal','true');if(!was)back=document.activeElement;$('add').scrollTop=0;$('amt').focus({preventScroll:true})}
+  if(on){$('add').setAttribute('role','dialog');$('add').setAttribute('aria-modal','true');if(!was)back=document.activeElement;$('add').scrollTop=0;showCat();$('amt').focus({preventScroll:true})}
   else{$('add').removeAttribute('role');$('add').removeAttribute('aria-modal');if(was)(back?.isConnected?back:$('plus')).focus({preventScroll:true})}
 }
 const shut=()=>editing?clearForm():sheet(false);
@@ -631,7 +664,7 @@ function undraft(){
   if(d.when==='x'||d.on===day(0)){$('when').value=['0','1','x'].includes(d.when)?d.when:'0';$('date').value=d.date||''}
   else if(/^20\d\d-\d\d-\d\d$/.test(d.on)){const t=toDate(d.on);if(d.when==='1')t.setDate(t.getDate()-1);$('when').value='x';$('date').value=iso(t)}
   setCat(d.cat);setPay(d.pay);$('fixed').checked=!!d.fixed;dateBox();if(d.editing)formMode(d.editing);
-  $('more').open=!!d.editing||!!d.note||$('when').value!=='0'||!!d.fixed;
+  $('more').open=!touch.matches&&(!!d.editing||!!d.note||$('when').value!=='0'||!!d.fixed);
   toast('Hai una spesa lasciata a metà',()=>{if(phone.matches)sheet(true);else $('amt').focus()},'Riprendi');
 }
 $('add').addEventListener('input',draft);$('add').addEventListener('change',draft);
@@ -742,7 +775,7 @@ $('rows').onclick=e=>{
   const d=e.target.closest('[data-d]'),m=e.target.closest('[data-e]');
   const x=(d||m)&&items().find(y=>y.id===(d?d.dataset.d:m.dataset.e));if(!x)return;
   if(d){const{id,...v}=x;if(editing===id)clearForm();change(s=>{delete s.items[id];s.gone[id]=Date.now();s.trash[id]={k:'items',v,t:Date.now()};if(v.fixed&&v.date.startsWith(thisMonth()))s.skip[v.root||id]=thisMonth()});toast('Spesa eliminata',()=>change(s=>{s.items[id]=v;delete s.gone[id];delete s.trash[id];delete s.skip[v.root||id]}));return}
-  formMode(x.id);fail();$('amt').value=nf.format(x.cents/100);$('note').value=x.note||'';setCat(x.cat);setPay(x.pay);$('when').value='x';$('date').value=x.date;$('fixed').checked=!!x.fixed;$('more').open=true;dateBox();draft();
+  formMode(x.id);fail();$('amt').value=nf.format(x.cents/100);$('note').value=x.note||'';setCat(x.cat);setPay(x.pay);$('when').value='x';$('date').value=x.date;$('fixed').checked=!!x.fixed;$('more').open=!touch.matches;dateBox();draft();
   if(phone.matches)sheet(true);else{$('add').scrollIntoView({block:'center'});$('amt').focus({preventScroll:true})}
 };
 $('undo').onclick=()=>{$('toast').hidden=true;const f=undoF;undoF=null;f?.()};
@@ -790,6 +823,7 @@ $('bkForm').onsubmit=async e=>{
 /* Versioni: a ogni aggiornamento aggiungi una riga in cima a NEWS */
 const UPD=true;
 const NEWS=[
+{v:'1.2',d:'2026-12-28',t:['Tastierino dentro il modulo: importo, categorie e pulsante Aggiungi sempre visibili','Categorie da scorrere di lato, con le più usate per prime']},
 {v:'1.1',d:'2026-12-28',t:['iPhone: il mese non finisce più sotto la barra di stato e i pulsanti in basso arrivano a fondo schermo','Scheda Spese più ordinata sul telefono']},
 {v:'1.0',d:'2026-12-28',t:['Spese con categorie, carta o contanti, prelievi e spese fisse','Vista per mese e per anno, con confronti e filtri','Limiti, spese rapide, cestino e backup']}
 ];

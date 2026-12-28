@@ -1,6 +1,6 @@
 // Tiene una copia dell'app sul dispositivo, così si apre anche senza internet.
 // Le spese non passano di qui: stanno nel localStorage del telefono.
-const NOME = 'spese-app-', CACHE = NOME + '1.6.1';
+const NOME = 'spese-app-', CACHE = NOME + '1.7';
 const FILE = ['./', 'manifest.webmanifest', 'fonts/figtree-400.woff2', 'fonts/figtree-500.woff2', 'fonts/figtree-600.woff2', 'fonts/figtree-700.woff2', 'icone/icona-192.png', 'icone/icona-512.png', 'icone/apple-touch-icon.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE)).then(() => self.skipWaiting())));

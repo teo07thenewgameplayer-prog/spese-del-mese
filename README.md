@@ -10,6 +10,7 @@ App per registrare le spese e capire dove vanno i soldi.
 - Prelievi, per vedere in cosa finiscono i contanti
 - Busta paga e altre entrate, per vedere quanto resta e quanto puoi spendere al giorno
 - Saldo di conto e contanti, con salvadanai per emergenze e obiettivi
+- Piano del mese, facoltativo, per dividere lo stipendio tra le categorie
 - Budget del mese e limiti per categoria
 - Vista per mese e per anno, con confronti e filtri
 - Categorie personali, spese rapide, cestino e backup

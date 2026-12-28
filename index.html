@@ -78,7 +78,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ring circle{fill:none;stroke-width:21}
 .ring>div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center}
 #hello{font:700 20px/1.2 Figtree,system-ui,sans-serif;overflow-wrap:anywhere}
-#daily{border:2px solid var(--act);border-radius:16px;padding:12px;margin-bottom:12px;font-size:16px;line-height:1.4;color:var(--soft)}#daily b{display:block;font:700 18px/1.3 Figtree,system-ui,sans-serif;color:var(--ink);margin-bottom:2px}#daily.no{border-color:var(--bad)}
+#daily{border:2px solid var(--act);border-radius:16px;padding:12px;width:100%;font-size:16px;line-height:1.4;color:var(--soft)}#daily b{display:block;font:700 18px/1.3 Figtree,system-ui,sans-serif;color:var(--ink);margin-bottom:2px}#daily.no{border-color:var(--bad)}
 #money,#monSet{width:100%;display:block;text-align:center;border-radius:18px;padding:12px;line-height:1.35;font-size:15px;color:var(--soft)}
 #money{background:var(--blue);color:#fff}#money b{display:block;font:700 30px/1.2 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}#money.low{background:#a3232f}
 #monSet{border:2px dashed var(--field)}#monSet b{display:block;font-size:17px;color:var(--act)}
@@ -137,10 +137,10 @@ fieldset{border:0;margin:0;padding:0}
       <p id="hello" hidden></p><div id="recap" class="note" hidden><p id="recapT"></p><button class="main" id="recapOk">Va bene</button><button id="recapGo"></button></div><div id="dueL"></div>
       <button id="money" hidden><span id="monL">Hai in tutto</span><b id="monT"></b><span id="monD"></span></button>
       <button id="monSet"><b>Quanto hai adesso?</b><span>Scrivi una volta il saldo di conto e contanti: poi lo aggiorna l'app.</span></button>
+      <div id="daily" hidden><b id="dayN"></b><span id="dayT"></span></div>
       <div class="ring"><svg id="ring" viewBox="0 0 200 200" aria-hidden="true"></svg><div><p id="lead">Hai speso</p><p class="big" id="total">0,00 €</p></div></div>
       <div class="under">
         <button id="bal" hidden><span>Entrate<b id="balI"></b></span><span><span id="balL">Resta</span><b id="balR"></b></span></button>
-        <div id="daily" hidden><b id="dayN"></b><span id="dayT"></span></div>
         <div class="meter" id="meter" hidden><i></i></div>
         <p id="soon" hidden></p><p id="cmp" hidden></p><p id="budText"></p>
         <button class="link" id="budBtn">Imposta un budget</button><button class="link" id="balAdd">Aggiungi le entrate</button>
@@ -1120,6 +1120,7 @@ $('bkForm').onsubmit=async e=>{
 /* Versioni: a ogni aggiornamento aggiungi una riga in cima a NEWS */
 const UPD=true;
 const NEWS=[
+{v:'1.6.1',d:'2026-12-28',t:['Quanto puoi spendere al giorno ora è in cima, subito dopo il saldo']},
 {v:'1.6',d:'2026-12-28',t:['Saldo: scrivi una volta quanto hai su conto e contanti, poi lo aggiorna l\'app','Se spendi più dello stipendio, vedi quanto prendi dai risparmi','Salvadanai per le emergenze e per gli obiettivi','Riepilogo in breve quando finisce un mese']},
 {v:'1.5.1',d:'2026-12-28',t:['Carattere nuovo, più grande e leggibile','iPhone: il campo della data non esce più dalla finestra']},
 {v:'1.5',d:'2026-12-28',t:['Quanto puoi spendere al giorno fino alla prossima busta paga, tolte le spese fisse','Backup in un tocco: su iPhone lo salvi in File o iCloud','Dal pulsante + puoi segnare anche un\'entrata','Le entrate in contanti finiscono anche nella scheda Contanti']},

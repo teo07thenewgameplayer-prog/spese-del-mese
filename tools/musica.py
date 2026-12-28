@@ -1,4 +1,4 @@
-# Compone la musica di sottofondo (originale, sintetizzata) e la aggiunge ai video. Uso: python3 musica.py guida piano
+# Composes the background music (original, synthesised) and adds it to the videos. Usage: python3 musica.py guida piano
 import sys,subprocess,os,numpy as np
 SR=48000;BEAT=60/96;BAR=4*BEAT
 hz=lambda m:440*2**((m-69)/12)

@@ -1,56 +1,78 @@
-# Spese del mese
+# Monthly Expenses
 
-App per registrare le spese e capire dove vanno i soldi.
+A simple app to record what you spend and see where your money goes. It works on iPhone, Android and computer, in five languages.
 
-## [Apri l'app](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/)
+## [Open the app](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/)
 
-È gratuita, non serve registrarsi e non c'è nulla da scaricare da questa pagina: si apre dal link qui sopra e si aggiunge alla schermata Home. Funziona anche senza internet.
+Free, with no account, and it also works offline. There's nothing to download from this page: open the link above and add the app to your Home Screen.
 
-- Spese con categoria, carta o contanti, nota e data
-- Prelievi, per vedere in cosa finiscono i contanti
-- Busta paga e altre entrate, per vedere quanto resta e quanto puoi spendere al giorno
-- Saldo di conto e contanti, con salvadanai per emergenze e obiettivi
-- Piano del mese, facoltativo, per dividere lo stipendio tra le categorie
-- Budget del mese e limiti per categoria
-- Vista per mese e per anno, con confronti e filtri
-- Categorie personali, spese rapide, cestino e backup
+<p>
+<img src="screenshots/overview.png" width="19%" alt="Overview: what you have, what you can spend a day, and the month's total">
+<img src="screenshots/categories.png" width="19%" alt="Spending by category, compared with the month before">
+<img src="screenshots/add-expense.png" width="19%" alt="Adding an expense: amount, category, card or cash">
+<img src="screenshots/cash.png" width="19%" alt="Cash: how much you should have in your pocket">
+<img src="screenshots/monthly-plan.png" width="19%" alt="Monthly plan: splitting your pay between categories">
+</p>
 
-## Installarla
+**[Watch the one-minute video](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/video/guida-en.mp4)**, also in [Italian](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/video/guida.mp4), [French](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/video/guida-fr.mp4), [German](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/video/guida-de.mp4) and [Spanish](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/video/guida-es.mp4).
 
-**iPhone:** apri il link in Safari, tocca Condividi, poi "Aggiungi alla schermata Home".
+## What it does
 
-**Android:** apri il link in Chrome, apri il menu, poi "Aggiungi a schermata Home" o "Installa app".
+- **Expenses:** amount, category, card or cash, with a note and a date if you want them
+- **Cash:** record a withdrawal, then see what the money was spent on
+- **Pay and other income:** see what's left and how much you can spend a day until your next pay
+- **Balance:** bank and cash together, with savings pots for emergencies and goals
+- **Fixed expenses:** rent and subscriptions are suggested again every month
+- **Budget and limits:** for the whole month or for a single category
+- **Monthly plan (optional):** split your pay between categories before you spend it
+- **Month and year views:** comparisons, search and filters
 
-## Come si usa
+## Install it on your phone
 
-[Guarda il video di un minuto](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/video/guida.mp4). Il manuale completo è nell'app: **Profilo → Come si usa**.
+**iPhone**
 
-## Languages
+1. Open the [link](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/) in Safari.
+2. Tap Share. If you can't see it, look under the three dots.
+3. Choose "Add to Home Screen".
 
-Italiano, English, Français, Deutsch, Español. Language and currency are chosen the first time you open the app and can be changed in the Profile. Expenses stay on your device: no account, nothing is sent online.
+**Android**
 
-## Dove stanno i dati
+1. Open the [link](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/) in Chrome.
+2. Tap the three dots at the top.
+3. Choose "Install app" or "Add to Home screen".
 
-Solo sul dispositivo. Nessuna spesa viene inviata online o salvata in questo repository. Fai un backup dalla scheda **Profilo** ogni tanto, e sempre prima di cambiare telefono.
+Install it before you start recording expenses: on iPhone, what you enter in Safari doesn't move to the installed app by itself.
 
-## File
+The first time you open it, you choose your language and currency, and then a short video shows you how it works. The full guide is in the app, under **Profile → How it works**.
 
-| File | A cosa serve |
+## Languages and currencies
+
+English, Italian, French, German and Spanish. You can choose from 11 currencies, including the euro, pound, Swiss franc and złoty. Changing currency only changes the symbol: amounts are not converted.
+
+You can change both at any time in your Profile.
+
+## Your data
+
+Your expenses stay on your device. They aren't sent anywhere or saved in this repository, and the app isn't connected to your bank.
+
+This also means nobody can recover them for you. If you lose your phone or clear the browser's data, they're gone, so make a backup from your **Profile** now and then, and always before changing phone.
+
+## For developers
+
+The app is a single HTML file with no dependencies and no build step needed to run it. Data is kept in the browser's `localStorage`. Some file names and the comments in the code are in Italian.
+
+| File | What it's for |
 |---|---|
-| `index.html` | Tutta l'app |
-| `versione.json` | Il numero dell'ultima versione, per avvisare degli aggiornamenti |
-| `sw.js` | La fa funzionare senza internet |
-| `manifest.webmanifest` | Nome, icona e colori quando è installata |
-| `video/` | I video della guida, girati sull'app vera |
-| `strumenti/gira-video.py` | Rigira i video quando l'app cambia |
-| `strumenti/musica.py` | Compone la musica dei video (originale) |
-| `fonts/`, `icone/` | Caratteri (licenza OFL) e icone |
+| `index.html` | The whole app, including translations and the guide |
+| `sw.js` | Makes it work offline |
+| `versione.json` | The latest version number, used to tell people about updates |
+| `manifest*.webmanifest` | Name, icon and colours when installed, one per language |
+| `video/` | The guide videos, filmed on the real app |
+| `tools/` | Scripts that film the videos and compose their music |
+| `fonts/`, `icone/` | Fonts (OFL licence) and icons |
 
-## Pubblicare un aggiornamento
+To publish an update:
 
-1. In `index.html` aggiungi una riga in cima a `NEWS`, con numero, data e novità.
-2. Scrivi lo stesso numero in `versione.json` e in `CACHE` dentro `sw.js`.
-
-3. Se cambia qualcosa che si vede, aggiorna il manuale (`guideD` in `index.html`) e, per le novità grandi, aggiungi un video breve in `video/`.
-
-Le spese non si perdono: stanno nel `localStorage` del dispositivo, non in questi file.
+1. In `index.html`, add a line at the top of `NEWS` with the version number, date and changes.
+2. Put the same number in `versione.json` and in `CACHE` inside `sw.js`.
+3. If something visible has changed, update the guide in every language.

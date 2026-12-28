@@ -1,4 +1,4 @@
-# Gira i video della guida sull'app vera. Uso: python3 film.py guida|piano [it|en|fr|de|es] [prova]
+# Films the guide videos on the real app. Usage: python3 gira-video.py guida|piano [it|en|fr|de|es] [prova]
 import sys,json,subprocess,os,mimetypes,numpy as np,cv2
 from playwright.sync_api import sync_playwright
 NAME=sys.argv[1];LG=next((a for a in sys.argv if a in('it','en','fr','de','es')),'it');TEST='prova' in sys.argv;FPS=30;W,H,CH=1080,1920,300;Z=3

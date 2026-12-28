@@ -135,6 +135,7 @@ fieldset{border:0;margin:0;padding:0}
   <div class="hero">
     <section id="sum" aria-label="Totale" data-in="home">
       <p id="hello" hidden></p><div id="recap" class="note" hidden><p id="recapT"></p><button class="main" id="recapOk">Va bene</button><button id="recapGo"></button></div><div id="dueL"></div>
+      <div id="first" class="note" hidden><p><b>Prima volta qui?</b> Un video di un minuto ti fa vedere come si usa.</p><button class="main" id="firstGo">Guarda</button><button id="firstNo">No, grazie</button></div>
       <button id="money" hidden><span id="monL">Hai in tutto</span><b id="monT"></b><span id="monD"></span></button>
       <button id="monSet"><b>Quanto hai adesso?</b><span>Scrivi una volta il saldo di conto e contanti: poi lo aggiorna l'app.</span></button>
       <div id="daily" hidden><b id="dayN"></b><span id="dayT"></span></div>
@@ -320,6 +321,7 @@ body:not([data-tab=home]) [data-in=home],body:not([data-tab=list]) [data-in=list
 @media(max-width:760px){#prof{padding-top:22px}#incD,#balD,#potD{margin:calc(12px + env(safe-area-inset-top,0px)) auto auto}}
 </style>
   <section id="prof" data-in="bk"><h2>Profilo</h2>
+    <button id="gOpen" class="li"><span class="ico" style="--c:var(--blue);color:#fff"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l9 6-9 6z"/></svg></span><span>Come si usa<small>Video di un minuto e manuale</small></span><span class="go" aria-hidden="true">›</span></button>
     <label><span>Il tuo nome</span><input id="pName" maxlength="40" autocomplete="off" placeholder="Come vuoi essere chiamato"></label>
     <p class="hint">Nome ed entrate restano solo su questo dispositivo, come le spese.</p>
     <h2 style="margin-top:12px">Saldo</h2><p id="balT"></p>
@@ -424,6 +426,39 @@ dialog form{display:grid;gap:14px}dialog h2{padding-right:40px}
   <p id="pInfo" hidden></p><p id="pErr" class="over" role="alert" hidden></p>
   <div class="acts"><button class="main" id="pOk">Salva</button><button type="button" id="pOut" hidden>Togli</button><button type="button" id="pDel" hidden style="color:var(--bad);border:1px solid currentColor">Elimina</button><button type="button" id="pNo">Chiudi</button></div>
 </form></dialog>
+<style>
+#guideD{padding-bottom:0}#guideD .x{position:sticky;float:right;top:-8px;z-index:3;width:44px;height:44px;padding:0;margin:-8px -8px 0 0;border-radius:14px;background:var(--card);font-size:28px;color:var(--soft)}
+#gV{display:block;width:100%;max-height:68vh;aspect-ratio:9/16;border-radius:18px;background:#141a3a;margin-top:12px}
+#guideD .pf{margin-top:12px}#guideD h3{font:700 20px Figtree,system-ui,sans-serif;margin:22px 0 4px}#gE{margin-top:12px}
+#guideD details{border-bottom:1px solid var(--line)}#guideD details:last-child{border:0;padding-bottom:14px}
+#guideD summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-weight:600;list-style:none}#guideD summary::-webkit-details-marker{display:none}
+#guideD summary::after{content:'+';flex:none;font-size:24px;font-weight:400;color:var(--act)}#guideD [open]>summary::after{content:'−'}
+#guideD details>div{display:grid;gap:10px;padding:2px 0 18px;line-height:1.45}#guideD ol{margin:0;padding-left:22px;display:grid;gap:6px}#guideD b{font-weight:600}#guideD details .link{justify-self:start;margin-left:-6px}
+</style>
+<dialog id="guideD" aria-labelledby="gTit"><button type="button" class="x" id="gX" aria-label="Chiudi la guida">×</button>
+  <h2 id="gTit">Come si usa</h2>
+  <video id="gV" controls playsinline preload="none"></video>
+  <p id="gE" role="status" hidden>Per il video serve internet. Il manuale qui sotto si legge anche senza.</p>
+  <div class="pf" role="group" aria-label="Scegli il video"><button type="button" data-vid="guida">Per iniziare</button><button type="button" data-vid="piano">Piano del mese</button></div>
+  <h3>Manuale</h3>
+  <div id="gM">
+<details><summary>Installare l'app sul telefono</summary><div><p>Installala prima di cominciare: su iPhone le spese scritte in Safari non passano da sole all'app installata.</p><p><strong>iPhone</strong></p><ol><li>Apri la pagina con Safari.</li><li>Tocca il tasto Condividi. Se non lo vedi, è dentro i tre puntini.</li><li>Scegli «Aggiungi alla schermata Home».</li></ol><p><strong>Android</strong></p><ol><li>Apri la pagina con Chrome.</li><li>Tocca i tre puntini in alto.</li><li>Scegli «Installa app» o «Aggiungi a schermata Home».</li></ol><p>Dopo la prima apertura funziona anche senza internet.</p></div></details>
+<details><summary>Segnare una spesa</summary><div><ol><li>Tocca il <b>+</b> giallo in basso.</li><li>Scrivi l'importo.</li><li>Scegli la categoria. Scorri di lato per vederle tutte.</li><li>Scegli <b>Carta</b> o <b>Contanti</b>.</li><li>Tocca <b>Aggiungi spesa</b>.</li></ol><p>In <b>Nota, data, spesa fissa</b> puoi scrivere cosa hai comprato o cambiare il giorno.</p><p>Se segni spesso la stessa spesa, la ritrovi in alto pronta: un tocco e viene aggiunta.</p></div></details>
+<details><summary>Correggere o eliminare</summary><div><p>Tocca la spesa, nel Riepilogo o nella scheda Spese. Si apre con tutti i dati: cambia quello che serve e salva, oppure tocca <b>Elimina</b>.</p><p>Le spese eliminate restano 30 giorni nel <b>Cestino</b>, in fondo al Profilo.</p></div></details>
+<details><summary>Leggere il Riepilogo</summary><div><p>L'anello mostra quanto hai speso nel mese, diviso per colore. Sotto <b>Dove vanno i soldi</b> trovi ogni categoria, con il confronto sul mese prima.</p><p>In alto scegli <b>Mese</b> o <b>Anno</b> e con le frecce ti sposti avanti e indietro. Tocca una categoria per vedere le sue spese.</p></div></details>
+<details><summary>Cercare e filtrare</summary><div><p>Nella scheda Spese cerchi una parola e filtri per una o più categorie, per carta o per contanti. L'app fa la somma di quello che hai scelto.</p><p>Con <b>Anno</b> vedi, per esempio, quanto hai speso in sigarette da gennaio.</p><p><b>Copia tabella</b> copia l'elenco che stai vedendo, da incollare in Excel o in un messaggio.</p></div></details>
+<details><summary>Spese fisse</summary><div><p>Affitto, abbonamenti, rate: quando segni la spesa, apri <b>Nota, data, spesa fissa</b> e metti la spunta su <b>Spesa fissa, si ripete ogni mese</b>.</p><p>Il mese dopo l'app ti chiede se aggiungerla. Tocca <b>Aggiungile</b> oppure <b>Non questo mese</b>.</p></div></details>
+<details><summary>Contanti e prelievi</summary><div><p>Quando prelevi, vai in Contanti e tocca <b>Segna un prelievo</b>. Poi segna le spese pagate in contanti: vedi quanto dovresti avere in tasca e in cosa se ne sono andati.</p><p>Il prelievo non è una spesa: i soldi sono ancora tuoi, contano quando li spendi.</p><p>Se in tasca hai una cifra diversa, tocca <b>Conta i contanti</b> e l'app sistema la differenza.</p></div></details>
+<details><summary>Stipendio e altre entrate</summary><div><ol><li>Nel Profilo tocca <b>Aggiungi un'entrata</b>.</li><li>Scrivi da dove arriva, l'importo e la data.</li><li>Se è lo stipendio, metti la spunta su <b>Arriva ogni mese: chiedimelo tu</b>.</li></ol><p>Ogni mese, in quel giorno, l'app ti chiede se è arrivato. Se l'importo è diverso, tocca <b>Cambia importo</b>.</p><p>Un regalo o una vincita si segnano allo stesso modo, senza la spunta. Se sono contanti, scegli <b>Ricevuta in contanti</b>.</p></div></details>
+<details><summary>Saldo e quanto puoi spendere al giorno</summary><div><p>Nel Profilo tocca <b>Imposta il saldo</b> e scrivi quanto hai sul conto e in contanti. Lo fai una volta: poi entrate, spese e prelievi lo aggiornano.</p><p>Se hai segnato lo stipendio, il Riepilogo ti dice quanto puoi spendere al giorno fino al prossimo, già tolte le spese fisse.</p><p>L'app non è collegata alla banca. Se il saldo non torna, probabilmente manca una spesa: aggiungila o riscrivi il saldo.</p></div></details>
+<details><summary>Budget, limiti e categorie tue</summary><div><p><b>Imposta un budget</b>, nel Riepilogo, è il massimo che vuoi spendere in tutto il mese.</p><p><b>Limiti per categoria</b> mette un massimo a una sola categoria, per esempio 80 € di sigarette. L'app avvisa quando ti avvicini.</p><p>Con <b>Crea o modifica categorie</b> aggiungi le tue, con icona e colore.</p></div></details>
+<details><summary>Salvadanai</summary><div><p>Servono a mettere da parte soldi per le emergenze o per un obiettivo. Nel Profilo tocca <b>Nuovo salvadanaio</b>, poi <b>Metti</b> per aggiungere una cifra.</p><p>I soldi restano sul conto, ma l'app non li conta tra quelli da spendere.</p></div></details>
+<details><summary>Piano del mese, facoltativo</summary><div><p>È spento finché non lo accendi. Serve a decidere prima quanto spendere in ogni categoria.</p><ol><li>Nel Profilo accendi <b>Pianifica lo stipendio</b>.</li><li>Tocca <b>Fai il piano</b>.</li><li>Scrivi una cifra per ogni categoria: in alto vedi quanto resta libero.</li><li>Tocca <b>Va bene</b>.</li></ol><p>Nel Riepilogo, sotto ogni categoria, leggi quanto ti resta. Se lo spegni, il piano si nasconde ma non si cancella.</p><button type="button" class="link" data-vid="piano">Guarda il video del piano</button></div></details>
+<details><summary>Backup e cambio telefono</summary><div><p>Le spese stanno solo su questo telefono. Se lo perdi, o cancelli i dati del browser, spariscono: fai un backup ogni tanto e sempre prima di cambiare telefono.</p><ol><li>Nel Profilo, sotto Backup, tocca <b>Salva backup</b> e tieni il file in un posto sicuro. Se quel tasto non c'è, usa <b>Copia backup</b>.</li><li>Sul telefono nuovo installa l'app e tocca <b>Ripristina</b>.</li><li>Scegli il file e tocca <b>Ripristina le spese</b>.</li></ol><p>Se ripristini due volte, le spese non si raddoppiano.</p></div></details>
+<details><summary>Aggiornamenti</summary><div><p>L'app si aggiorna da sola quando la chiudi del tutto e la riapri con internet. Le spese restano.</p><p>La versione e le novità sono in fondo al Profilo.</p></div></details>
+<details><summary>Chi vede i miei dati?</summary><div><p>Nessuno. Non c'è un account e le spese non vengono inviate: restano nel tuo telefono. Il file di backup invece si può leggere, quindi mandalo solo a chi vuoi tu.</p></div></details>
+  </div>
+</dialog>
 <dialog id="planD" aria-labelledby="plTit"><form id="planF" novalidate>
   <h2 id="plTit">Dividi lo stipendio</h2>
   <label><span>Per quale mese</span><select id="plM"></select></label>
@@ -470,7 +505,7 @@ const ico=c=>`<span class="ico" style="--c:${look(c)[0]}">${svg(c)}</span>`;
 const PAYS=['Carta','Contanti'],NOPAY='Non indicato',LOST='Contanti non ricordati';let pocket=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nf=new Intl.NumberFormat('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'});
-const eur=c=>nf.format(c/100)+' €';
+const eur=c=>nf.format(c/100)+'\u00a0€';
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const day=back=>{const d=new Date();d.setDate(d.getDate()-back);return iso(d)};
@@ -733,6 +768,7 @@ function render(){
   const line=(x,w)=>{const t=x.note||x.cat,f=toDate(x.date).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
     return`<button class="edit" data-e="${esc(x.id)}" aria-label="Modifica ${esc(t)}, ${eur(x.cents)}, ${esc(f)}">${ico(x.cat)}<span>${esc(t)}<small>${esc([w?toDate(x.date).toLocaleDateString('it-IT',{day:'numeric',month:'short'}):'',x.note?x.cat:'',x.pay,x.fixed?'Spesa fissa':'',x.date>day(0)?'Prevista':''].filter(Boolean).join(' · '))}</small></span><strong>${eur(x.cents)}</strong><span class="go" aria-hidden="true">›</span></button>`};
   const la=yr?[]:[...now].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,3);
+  let gs='';try{gs=localStorage.getItem('spese-guida')||''}catch{}$('first').hidden=!!all.length||!!gs||!!Object.keys(store.inc).length;
   $('lastB').hidden=!la.length;$('last').innerHTML=la.map(x=>`<div class="row">${line(x,1)}</div>`).join('');
   const bp={};now.forEach(x=>{const k=x.pay||NOPAY;bp[k]=(bp[k]||0)+x.cents});
   if(pay&&!bp[pay])pay='';
@@ -1195,10 +1231,29 @@ $('bkForm').onsubmit=async e=>{
   toast(!lsOk?'Non salvate: il browser non ha spazio':[`${add} ripristinate`,upd&&`${upd} aggiornate`,same&&`${same} già presenti`,gone&&`${gone} eliminate, non recuperate`].filter(Boolean).join(', '),add+upd?()=>{change(s=>{Object.assign(s,JSON.parse(before))});drawCats()}:null);
 };
 
+/* Guida: i video stanno in video/NOME.mp4 con l'anteprima NOME.jpg */
+const guide=(v='guida',play)=>{
+  const V=$('gV'),on=V.dataset.v===v;
+  if(!on){V.dataset.v=v;$('gE').hidden=true;V.hidden=false;V.poster=`video/${v}.jpg`;V.src=`video/${v}.mp4?${VER}`}
+  document.querySelectorAll('#guideD .pf [data-vid]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vid===v));
+  if(!$('guideD').open)$('guideD').showModal();
+  if(!on||play)$('guideD').scrollTop=0;
+  if(play)V.play().catch(()=>{});
+};
+$('gV').onerror=()=>{$('gV').hidden=true;$('gE').hidden=false;$('gV').dataset.v=''};
+$('guideD').onclose=()=>$('gV').pause();
+$('guideD').onclick=e=>{const v=e.target.closest('[data-vid]');if(v)guide(v.dataset.vid,true);else if(e.target===$('guideD'))$('guideD').close()};
+$('gX').onclick=()=>$('guideD').close();
+$('gOpen').onclick=()=>guide();
+const gSeen=()=>{$('first').hidden=true;try{localStorage.setItem('spese-guida','1')}catch{}};
+$('firstGo').onclick=()=>{gSeen();guide('guida',true)};$('firstNo').onclick=gSeen;
+$('verL').onclick=e=>{const v=e.target.closest('[data-vid]');if(v)guide(v.dataset.vid,true)};
+
 /* Versioni: a ogni aggiornamento aggiungi una riga in cima a NEWS */
 const UPD=true;
 const NEWS=[
-{v:'1.7',d:'2026-12-28',t:['Piano del mese, facoltativo: dividi lo stipendio tra le categorie. Si accende dal Profilo; se è spento non cambia nulla']},
+{v:'1.8',d:'2026-12-28',t:['Come si usa: un video di un minuto e il manuale, in cima al Profilo','Le novità più grandi hanno un loro video breve, da qui o dalla guida']},
+{v:'1.7',d:'2026-12-28',t:['Piano del mese, facoltativo: dividi lo stipendio tra le categorie. Si accende dal Profilo; se è spento non cambia nulla'],vid:'piano'},
 {v:'1.6.1',d:'2026-12-28',t:['Quanto puoi spendere al giorno ora è in cima, subito dopo il saldo']},
 {v:'1.6',d:'2026-12-28',t:['Saldo: scrivi una volta quanto hai su conto e contanti, poi lo aggiorna l\'app','Se spendi più dello stipendio, vedi quanto prendi dai risparmi','Salvadanai per le emergenze e per gli obiettivi','Riepilogo in breve quando finisce un mese']},
 {v:'1.5.1',d:'2026-12-28',t:['Carattere nuovo, più grande e leggibile','iPhone: il campo della data non esce più dalla finestra']},
@@ -1214,7 +1269,7 @@ const VER=NEWS[0].v,newer=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.'
 const dLong=d=>toDate(d).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
 function versions(){
   $('verT').textContent=`Stai usando la versione ${VER} del ${dLong(NEWS[0].d)}.`;
-  $('verL').innerHTML=NEWS.map(n=>`<p style="font-weight:600;margin-top:8px">${esc(n.v)}, ${esc(dLong(n.d))}</p><ul style="margin:4px 0;padding-left:20px">${n.t.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`).join('');
+  $('verL').innerHTML=NEWS.map(n=>`<p style="font-weight:600;margin-top:8px">${esc(n.v)}, ${esc(dLong(n.d))}</p><ul style="margin:4px 0;padding-left:20px">${n.t.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${n.vid?`<button type="button" class="link" style="border:0;padding:0" data-vid="${n.vid}">Guarda il video</button>`:''}`).join('');
   $('verB').hidden=!UPD;
   try{const K='spese-versione',o=localStorage.getItem(K);localStorage.setItem(K,VER);
     if(o&&newer(VER,o))toast(`App aggiornata alla versione ${VER}`,()=>{tab('bk');$('verL').parentNode.open=true;$('ver').scrollIntoView()},'Novità')}catch{}

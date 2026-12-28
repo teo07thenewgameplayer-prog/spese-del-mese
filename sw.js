@@ -1,7 +1,7 @@
 // Tiene una copia dell'app sul dispositivo, così si apre anche senza internet.
 // Le spese non passano di qui: stanno nel localStorage del telefono.
-const NOME = 'spese-app-', CACHE = NOME + '1.7';
-const FILE = ['./', 'manifest.webmanifest', 'fonts/figtree-400.woff2', 'fonts/figtree-500.woff2', 'fonts/figtree-600.woff2', 'fonts/figtree-700.woff2', 'icone/icona-192.png', 'icone/icona-512.png', 'icone/apple-touch-icon.png'];
+const NOME = 'spese-app-', CACHE = NOME + '1.8';
+const FILE = ['./', 'manifest.webmanifest', 'fonts/figtree-400.woff2', 'fonts/figtree-500.woff2', 'fonts/figtree-600.woff2', 'fonts/figtree-700.woff2', 'icone/icona-192.png', 'icone/icona-512.png', 'icone/apple-touch-icon.png', 'video/guida.jpg', 'video/piano.jpg'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE)).then(() => self.skipWaiting())));
 
@@ -10,7 +10,7 @@ self.addEventListener('activate', e => e.waitUntil(
 
 self.addEventListener('fetch', e => {
   const r = e.request;
-  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin || r.url.includes('.mp4')) return; // i video si vedono solo online
   if (r.mode === 'navigate') { // prima la versione nuova, poi quella salvata
     e.respondWith((async () => {
       const c = await caches.open(CACHE);

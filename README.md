@@ -21,6 +21,10 @@ App per registrare le spese e capire dove vanno i soldi.
 
 **Android:** apri il link in Chrome, apri il menu, poi "Aggiungi a schermata Home" o "Installa app".
 
+## Come si usa
+
+[Guarda il video di un minuto](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/video/guida.mp4). Il manuale completo è nell'app: **Profilo → Come si usa**.
+
 ## Dove stanno i dati
 
 Solo sul dispositivo. Nessuna spesa viene inviata online o salvata in questo repository. Fai un backup dalla scheda **Profilo** ogni tanto, e sempre prima di cambiare telefono.
@@ -33,11 +37,15 @@ Solo sul dispositivo. Nessuna spesa viene inviata online o salvata in questo rep
 | `versione.json` | Il numero dell'ultima versione, per avvisare degli aggiornamenti |
 | `sw.js` | La fa funzionare senza internet |
 | `manifest.webmanifest` | Nome, icona e colori quando è installata |
+| `video/` | I video della guida, girati sull'app vera |
+| `strumenti/gira-video.py` | Rigira i video quando l'app cambia |
 | `fonts/`, `icone/` | Caratteri (licenza OFL) e icone |
 
 ## Pubblicare un aggiornamento
 
 1. In `index.html` aggiungi una riga in cima a `NEWS`, con numero, data e novità.
 2. Scrivi lo stesso numero in `versione.json` e in `CACHE` dentro `sw.js`.
+
+3. Se cambia qualcosa che si vede, aggiorna il manuale (`guideD` in `index.html`) e, per le novità grandi, aggiungi un video breve in `video/`.
 
 Le spese non si perdono: stanno nel `localStorage` del dispositivo, non in questi file.

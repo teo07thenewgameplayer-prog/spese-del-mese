@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the device, so it also opens offline.
 // Expenses never go through here: they stay in the phone's localStorage.
-const NOME = 'spese-app-', CACHE = NOME + '1.11.1';
+const NOME = 'spese-app-', CACHE = NOME + '1.11.2';
 const FILE = ['./', 'manifest.webmanifest', 'fonts/figtree-400.woff2', 'fonts/figtree-500.woff2', 'fonts/figtree-600.woff2', 'fonts/figtree-700.woff2', 'icone/icona-192.png', 'icone/icona-512.png', 'icone/apple-touch-icon.png', 'video/guida.jpg', 'video/guida-en.jpg', 'video/guida-fr.jpg', 'video/guida-de.jpg', 'video/guida-es.jpg', 'video/piano.jpg', 'video/piano-en.jpg', 'video/piano-fr.jpg', 'video/piano-de.jpg', 'video/piano-es.jpg', 'manifest-en.webmanifest', 'manifest-fr.webmanifest', 'manifest-de.webmanifest', 'manifest-es.webmanifest'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE)).then(() => self.skipWaiting())));

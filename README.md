@@ -39,6 +39,7 @@ Solo sul dispositivo. Nessuna spesa viene inviata online o salvata in questo rep
 | `manifest.webmanifest` | Nome, icona e colori quando è installata |
 | `video/` | I video della guida, girati sull'app vera |
 | `strumenti/gira-video.py` | Rigira i video quando l'app cambia |
+| `strumenti/musica.py` | Compone la musica dei video (originale) |
 | `fonts/`, `icone/` | Caratteri (licenza OFL) e icone |
 
 ## Pubblicare un aggiornamento

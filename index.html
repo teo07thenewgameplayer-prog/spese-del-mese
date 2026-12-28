@@ -79,6 +79,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ring>div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center}
 #hello{font:700 20px/1.2 Figtree,system-ui,sans-serif;overflow-wrap:anywhere}
 #daily{border:2px solid var(--act);border-radius:16px;padding:12px;margin-bottom:12px;font-size:16px;line-height:1.4;color:var(--soft)}#daily b{display:block;font:700 18px/1.3 Figtree,system-ui,sans-serif;color:var(--ink);margin-bottom:2px}#daily.no{border-color:var(--bad)}
+#money,#monSet{width:100%;display:block;text-align:center;border-radius:18px;padding:12px;line-height:1.35;font-size:15px;color:var(--soft)}
+#money{background:var(--blue);color:#fff}#money b{display:block;font:700 30px/1.2 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}#money.low{background:#a3232f}
+#monSet{border:2px dashed var(--field)}#monSet b{display:block;font-size:17px;color:var(--act)}
+#recap{width:100%;text-align:left;margin:0}#recap p{flex:1 1 100%}
 #dueL{width:100%;text-align:left}#dueL:empty{display:none}#dueL .note{margin:0 0 8px;gap:8px}#dueL .note p{flex:1 1 100%}#dueL button{padding:0 12px;font-size:16px}
 #bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;background:var(--tint);border-radius:16px;padding:10px 6px;margin-bottom:12px;font-size:15px;color:var(--soft)}
 #bal b{display:block;font:700 20px/1.3 Figtree,system-ui,sans-serif;color:var(--ink);white-space:nowrap}
@@ -130,7 +134,9 @@ fieldset{border:0;margin:0;padding:0}
 <main class="wrap">
   <div class="hero">
     <section id="sum" aria-label="Totale" data-in="home">
-      <p id="hello" hidden></p><div id="dueL"></div>
+      <p id="hello" hidden></p><div id="recap" class="note" hidden><p id="recapT"></p><button class="main" id="recapOk">Va bene</button><button id="recapGo"></button></div><div id="dueL"></div>
+      <button id="money" hidden><span id="monL">Hai in tutto</span><b id="monT"></b><span id="monD"></span></button>
+      <button id="monSet"><b>Quanto hai adesso?</b><span>Scrivi una volta il saldo di conto e contanti: poi lo aggiorna l'app.</span></button>
       <div class="ring"><svg id="ring" viewBox="0 0 200 200" aria-hidden="true"></svg><div><p id="lead">Hai speso</p><p class="big" id="total">0,00 €</p></div></div>
       <div class="under">
         <button id="bal" hidden><span>Entrate<b id="balI"></b></span><span><span id="balL">Resta</span><b id="balR"></b></span></button>
@@ -297,16 +303,22 @@ body:not([data-tab=home]) [data-in=home],body:not([data-tab=list]) [data-in=list
   </section>
 <style>
 #lastB{padding-top:32px}#lastB p{color:var(--soft);margin:4px 0 6px}
+.pot{padding:10px 0;border-bottom:1px solid var(--line)}.pot>div{display:flex;align-items:center;gap:8px}.pot .li{flex:1;padding:0;min-height:48px}.pot .put{flex:none;border:1px solid var(--field)}
+.pot i{display:block;height:8px;border-radius:4px;background:var(--tint);margin-top:6px;overflow:hidden}.pot i u{display:block;height:100%;background:#2b9a58;border-radius:4px}
 #prof{padding:12px 0 8px;display:grid;gap:14px;max-width:680px}
 #prof h2+p,#prof .hint{color:var(--soft)}
 .li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 0;min-height:56px;border-radius:12px;line-height:1.35}
 .li>span:nth-child(2){flex:1;overflow-wrap:anywhere}.li small{display:block;font-size:15px;color:var(--soft)}.li strong{white-space:nowrap;font-weight:600}
-#incD form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#incD form>*{grid-column:1/-1}#incD .check{min-height:40px}#incD .check+.check{margin-top:-8px}#incD form>.half{grid-column:auto}
-@media(max-width:760px){#prof{padding-top:22px}#incD{margin:calc(12px + env(safe-area-inset-top,0px)) auto auto}}
+#incD form,#balD form,#potD form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#incD form>*,#balD form>*,#potD form>*{grid-column:1/-1}#incD .check{min-height:40px}#incD .check+.check{margin-top:-8px}#incD form>.half,#balD form>.half,#potD form>.half{grid-column:auto}
+@media(max-width:760px){#prof{padding-top:22px}#incD,#balD,#potD{margin:calc(12px + env(safe-area-inset-top,0px)) auto auto}}
 </style>
   <section id="prof" data-in="bk"><h2>Profilo</h2>
     <label><span>Il tuo nome</span><input id="pName" maxlength="40" autocomplete="off" placeholder="Come vuoi essere chiamato"></label>
     <p class="hint">Nome ed entrate restano solo su questo dispositivo, come le spese.</p>
+    <h2 style="margin-top:12px">Saldo</h2><p id="balT"></p>
+    <button class="main" id="balUp">Imposta il saldo</button>
+    <h2 style="margin-top:12px">Salvadanai</h2><p>Soldi da non toccare, per le emergenze o per un obiettivo. Restano sul conto, ma l'app non li conta tra quelli da spendere.</p>
+    <div id="pots"></div><button id="potNew" style="border:1px solid var(--field)">Nuovo salvadanaio</button>
     <h2 style="margin-top:12px">Entrate</h2><p id="incT"></p>
     <div id="incs"></div>
     <div id="srcB" hidden><p style="font-weight:600">Ogni mese</p><div id="srcs"></div></div>
@@ -385,6 +397,23 @@ dialog form{display:grid;gap:14px}dialog h2{padding-right:40px}
   <p id="iErr" class="over" role="alert" hidden></p>
   <div class="acts"><button class="main" id="iSave">Salva</button><button type="button" id="iDel" hidden style="color:var(--bad);border:1px solid currentColor">Elimina</button><button type="button" id="iNo">Chiudi</button></div>
 </form></dialog>
+<dialog id="balD" aria-labelledby="bTit"><form id="balF" novalidate>
+  <h2 id="bTit">Quanto hai adesso?</h2>
+  <label class="half"><span>Sul conto, in euro</span><input id="bBank" inputmode="decimal" autocomplete="off" placeholder="Es. 3.180"></label>
+  <label class="half"><span>In contanti</span><input id="bCash" inputmode="decimal" autocomplete="off" placeholder="Es. 70"></label>
+  <p>Guarda l'app della banca e scrivi il saldo di oggi. Da adesso entrate, spese e prelievi lo aggiornano da soli.</p>
+  <p id="bErr" class="over" role="alert" hidden></p>
+  <div class="acts"><button class="main">Salva</button><button type="button" id="bNo">Chiudi</button></div>
+</form></dialog>
+<dialog id="potD" aria-labelledby="pTit"><form id="potF" novalidate>
+  <h2 id="pTit">Nuovo salvadanaio</h2>
+  <label id="pNB"><span>A cosa serve</span><input id="pN" maxlength="30" autocomplete="off" placeholder="Es. Vacanza"></label>
+  <label class="half" id="pCB"><span id="pCL">Quanto c'è già</span><input id="pC" inputmode="decimal" autocomplete="off" placeholder="Es. 100"></label>
+  <label class="half" id="pTB"><span>Obiettivo (facoltativo)</span><input id="pT" inputmode="decimal" autocomplete="off" placeholder="Es. 600"></label>
+  <label id="pBB"><span>Entro quando (facoltativo)</span><select id="pB"></select></label>
+  <p id="pInfo" hidden></p><p id="pErr" class="over" role="alert" hidden></p>
+  <div class="acts"><button class="main" id="pOk">Salva</button><button type="button" id="pOut" hidden>Togli</button><button type="button" id="pDel" hidden style="color:var(--bad);border:1px solid currentColor">Elimina</button><button type="button" id="pNo">Chiudi</button></div>
+</form></dialog>
 <dialog id="limD" aria-labelledby="lTit"><form id="limF" novalidate>
   <h2 id="lTit">Limiti per categoria</h2><p id="lTxt"></p><div id="limL"></div><p id="lErr" class="over" role="alert" hidden></p>
   <div class="acts"><button class="main">Salva limiti</button><button type="button" id="lNo">Chiudi</button></div>
@@ -443,7 +472,7 @@ function cents(s){
 
 /* Archivio: tutto nel browser di questo dispositivo, niente online. */
 const KEY='spese-v2';
-const blank=()=>({items:{},wd:{},inc:{},pay:[],name:'',cats:[],lims:[],trash:{},bud:{},skip:{},gone:{},backup:0,snooze:0});
+const blank=()=>({items:{},wd:{},inc:{},pay:[],name:'',start:null,cadj:[],pots:[],cats:[],lims:[],trash:{},bud:{},skip:{},gone:{},backup:0,snooze:0});
 let store=blank(),lsOk=true;
 const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const okId=id=>/^[\w-]{1,80}$/.test(id)&&id!=='__proto__';
@@ -453,6 +482,9 @@ const clean=(v,st)=>({cents:v.cents,cat:names(st).includes(v.cat)?v.cat:'Altro',
 /* Tiene ciò che è leggibile e scarta solo il resto. */
 const cleanInc=v=>({cents:v.cents,name:String(v.name??'').trim().slice(0,40)||'Entrata',date:v.date,cash:!!v.cash,src:String(v.src||''),m:/^20\d\d-\d\d$/.test(v.m)?v.m:v.date.slice(0,7),at:Number(v.at)||0,up:Number(v.up)||Number(v.at)||0});
 const okPay=p=>isObj(p)&&okId(String(p.id))&&typeof p.n==='string'&&p.n.trim()&&p.n.length<=40&&Number.isInteger(p.cents)&&p.cents>0&&p.cents<1e9&&Number.isInteger(p.day)&&p.day>0&&p.day<32&&/^20\d\d-\d\d$/.test(p.from);
+const okC=(n,neg)=>Number.isInteger(n)&&n<1e11&&(neg?n>-1e11:n>=0),okD=x=>typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x)&&iso(toDate(x))===x;
+const okPot=p=>isObj(p)&&okId(String(p.id))&&typeof p.n==='string'&&p.n.trim()&&p.n.length<=30&&okC(p.cents);
+const cleanPot=p=>({id:p.id,n:p.n,cents:p.cents,target:okC(p.target)?p.target:0,by:/^20\d\d-\d\d$/.test(p.by)?p.by:'',log:(Array.isArray(p.log)?p.log:[]).filter(l=>isObj(l)&&okD(l.date)&&okC(l.cents,1)).slice(-100).map(l=>({date:l.date,cents:l.cents}))});
 function tidy(d){
   const o=blank();let lost=!isObj(d);if(lost)return[o,lost];
   const each=(x,f)=>{if(x===undefined)return;if(!isObj(x)){lost=true;return}for(const k in x)if(!f(k,x[k]))lost=true};
@@ -461,6 +493,9 @@ function tidy(d){
   each(d.wd,(k,v)=>okId(k)&&okItem(v)&&(o.wd[k]={cents:v.cents,date:v.date,at:Number(v.at)||0,up:Number(v.up)||Number(v.at)||0,...(v.extra?{extra:true}:{})}));
   each(d.inc,(k,v)=>okId(k)&&okItem(v)&&(o.inc[k]=cleanInc(v)));
   if(d.pay!==undefined){if(!Array.isArray(d.pay))lost=true;else for(const p of d.pay)if(okPay(p)&&!o.pay.some(x=>x.id===p.id))o.pay.push({id:p.id,n:p.n,cents:p.cents,day:p.day,from:p.from});else lost=true}
+  if(isObj(d.start)&&okC(d.start.bank,1)&&okD(d.start.date))o.start={bank:d.start.bank,date:d.start.date,at:Number(d.start.at)||0};else if(d.start)lost=true;
+  if(Array.isArray(d.cadj))o.cadj=d.cadj.filter(x=>isObj(x)&&okC(x.cents,1)&&okD(x.date)).map(x=>({cents:x.cents,date:x.date}));
+  if(d.pots!==undefined){if(!Array.isArray(d.pots))lost=true;else for(const p of d.pots)if(okPot(p)&&!o.pots.some(x=>x.id===p.id))o.pots.push(cleanPot(p));else lost=true}
   if(typeof d.name==='string')o.name=d.name.trim().slice(0,40);
   each(d.bud,(k,v)=>/^20\d\d-\d\d$/.test(k)&&Number.isInteger(v)&&v>=0&&(o.bud[k]=v,true));
   each(d.skip,(k,v)=>okId(k)&&typeof v==='string'&&(o.skip[k]=v,true));
@@ -522,6 +557,29 @@ function dues(){
   }
   return o;
 }
+/* Saldo: parte da quello scritto dall'utente e conta solo ciò che è successo dopo */
+const since=(x,o)=>x.date>o.date||x.date===o.date&&(x.at||0)>o.at;
+function bankNow(){
+  const o=store.start,t=day(0);if(!o)return null;const ok=x=>x.date<=t&&since(x,o);
+  return o.bank+sum(Object.values(store.inc).filter(x=>!x.cash&&ok(x)))-sum(items().filter(x=>x.pay!=='Contanti'&&ok(x)))-sum(Object.values(store.wd).filter(x=>!x.extra&&ok(x)));
+}
+function cashNow(){
+  const t=day(0),src=[...Object.values(store.wd),...Object.values(store.inc).filter(x=>x.cash),...store.cadj].filter(x=>x.date<=t),w0=src.map(x=>x.date).sort()[0];
+  return w0?sum(src)-sum(items().filter(x=>x.pay==='Contanti'&&x.date>=w0&&x.date<=t)):null;
+}
+const potSum=()=>sum(store.pots);
+const perMonth=p=>{if(!p.target||!p.by||p.cents>=p.target)return 0;const[a,b]=[thisMonth(),p.by].map(m=>+m.slice(0,4)*12+ +m.slice(5)),k=b-a+1;return k>0?Math.ceil((p.target-p.cents)/k):p.target-p.cents};
+/* Mese appena chiuso, in tre righe */
+function recap(all){
+  const m=addM(thisMonth(),-1),a=inM(all,m);if(+day(0).slice(8)>10||!a.length||store.skip.recap===m)return null;
+  const q=addM(m,-1),b=inM(all,q),i=sum(inM(Object.values(store.inc),m)),o=sum(a),n=mName(m,{month:'long'}),nq=mName(q,{month:'long'}),l=[];
+  l.push(i?`Entrati ${eur(i)}, spesi ${eur(o)}: ${i>=o?`hai risparmiato ${eur(i-o)}`:`hai speso ${eur(o-i)} più di quanto è entrato`}.`:`Hai speso ${eur(o)}.`);
+  if(b.length){
+    const d=o-sum(b);l.push(d?`${eur(Math.abs(d))} in ${d>0?'più':'meno'} rispetto ${/^a/.test(nq)?'ad':'a'} ${nq}.`:`Come ${/^a/.test(nq)?'ad':'a'} ${nq}.`);
+    const g=names().map(c=>[c,sum(a.filter(x=>x.cat===c))-sum(b.filter(x=>x.cat===c))]).sort((x,y)=>y[1]-x[1])[0];if(g[1]>0)l.push(`È cresciuta di più: ${g[0]}, +${eur(g[1])}.`);
+  }
+  return{m,n,l};
+}
 /* Quanto si può spendere al giorno: da una busta paga (la più alta fra quelle fisse) alla successiva */
 function daily(all){
   const p=[...store.pay].sort((a,b)=>b.cents-a.cents)[0],t=day(0);if(!p)return null;
@@ -533,7 +591,8 @@ function daily(all){
   for(const[k,x]of last)if(x.fixed)for(let m=addM(x.date.slice(0,7),1);m<=nx.slice(0,7);m=addM(m,1)){
     const d=m+'-'+pad(Math.min(x.day||+x.date.slice(8),daysIn(m)));if(d>=from&&d<nx&&store.skip[k]!==m&&m>=thisMonth())fixed+=x.cents}
   const got=sum(inc.filter(x=>x.date>=from&&x.date<=t)),out=sum(all.filter(x=>x.date>=from&&x.date<=t)),days=Math.round((toDate(nx)-toDate(t))/864e5);
-  return{left:got-out-fixed,fixed,days,nx,n:p.n};
+  const put=store.pots.reduce((a,x)=>a+sum(x.log.filter(y=>y.date>=from&&y.date<=t)),0);
+  return{left:got-out-fixed-put,over:out-got,fixed,days,nx,n:p.n};
 }
 let quick=[];
 function missingFixed(all){
@@ -570,11 +629,21 @@ function render(){
   const incs=inM(Object.entries(store.inc).map(([id,v])=>({...v,id})),P).sort((x,y)=>y.date.localeCompare(x.date)||y.at-x.at),got=sum(incs.filter(past)),res=got-done,anyI=incs.length>0||store.pay.length>0;
   $('hello').hidden=!store.name;$('hello').textContent='Ciao '+store.name;
   $('bal').hidden=!anyI;$('balAdd').hidden=anyI;$('balI').textContent=eur(got);$('balL').textContent=res<0?'Speso in più':'Resta';$('balR').textContent=eur(Math.abs(res));for(const e of[$('balI'),$('balR')])e.style.fontSize=Math.min(20,190/e.textContent.length)+'px';$('balR').className=res<0?'over':'';
+  const bk=bankNow(),cs0=cashNow()||0,all$=bk===null?null:bk+cs0,free=all$===null?null:all$-potSum(),ps=potSum(),show=live&&!yr;
+  $('money').hidden=!show||all$===null;$('monSet').hidden=!show||all$!==null;
+  if(all$!==null){$('money').className=free<0?'low':'';$('monT').textContent=(all$<0?'−':'')+eur(Math.abs(all$));$('monT').style.fontSize=Math.min(30,300/$('monT').textContent.length)+'px';
+    $('monD').textContent=[`${eur(bk)} sul conto`,cs0?`${eur(cs0)} in contanti`:'',ps?`${eur(ps)} nei salvadanai`:''].filter(Boolean).join(' · ')}
+  if(all$!==null&&res<0){$('balL').textContent='Dai risparmi';$('balR').className=''}
+  $('balT').textContent=all$===null?'Scrivi quanto hai oggi e l\'app terrà il conto, anche nei mesi in cui spendi più dello stipendio.':`Sul conto ${eur(bk)}, in contanti ${eur(cs0)}.${ps?` Tolti i salvadanai, puoi usare ${eur(free)}.`:''} Se la banca segna una cifra diversa, aggiornala.`;
+  $('balUp').textContent=all$===null?'Imposta il saldo':'Aggiorna il saldo';
+  $('pots').innerHTML=store.pots.map(p=>{const w=perMonth(p),e=p.by?mName(p.by):'';return`<div class="pot"><div><button class="li" data-pe="${esc(p.id)}" aria-label="Modifica salvadanaio ${esc(p.n)}"><span class="ico" style="--c:#2b9a58"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14v11H5zM5 9l2-4h10l2 4M10 6.500h4M12 12.500v4M10 14.500h4"/></svg></span><span>${esc(p.n)}<small>${esc(p.target?(p.cents>=p.target?'Obiettivo raggiunto':`Mancano ${eur(p.target-p.cents)}${e?', entro '+e:''}`):'Senza obiettivo')}${w?`<br>${esc(`${eur(w)} al mese per farcela`)}`:''}</small></span><strong>${eur(p.cents)}</strong></button><button class="put" data-pp="${esc(p.id)}" aria-label="Metti o togli soldi da ${esc(p.n)}">Metti</button></div>${p.target?`<i><u style="width:${Math.min(100,p.cents/p.target*100)}%"></u></i>`:''}</div>`}).join('');
+  const rc=show?recap(all):null;$('recap').hidden=!rc;if(rc){$('recapT').innerHTML=`<b>${esc(cap(rc.n))} in breve</b><br>`+rc.l.map(esc).join('<br>');$('recapGo').textContent='Vedi '+rc.n;$('recap').dataset.m=rc.m}
   const dl=live&&!yr?daily(all):null;$('daily').hidden=!dl;
   if(dl){const w=toDate(dl.nx).toLocaleDateString('it-IT',{day:'numeric',month:'long'}),g=dl.days===1?'per oggi':`per ${dl.days} giorni`,f=dl.fixed?`, tolti ${eur(dl.fixed)} di spese fisse e previste`:'';
-    $('daily').className=dl.left<0?'no':'';
-    $('dayN').textContent=dl.left<=0?(dl.left?`Sei sotto di ${eur(-dl.left)}`:'Hai speso tutto'):`Puoi spendere ${eur(Math.floor(dl.left/dl.days))} al giorno`;
-    $('dayT').textContent=dl.left<=0?`Conto le entrate e le spese dall'ultima entrata fissa (${dl.n})${f}. La prossima è il ${w}.`:`Restano ${eur(dl.left)} ${g}, fino al ${w} (${dl.n})${f}.`}
+    const can=free===null?dl.left:Math.min(dl.left,free-dl.fixed);$('daily').className=can<0&&!(free>dl.fixed)?'no':'';
+    if(can>0){$('dayN').textContent=`Puoi spendere ${eur(Math.floor(can/dl.days))} al giorno`;$('dayT').textContent=`Restano ${eur(can)} ${g}, fino al ${w} (${dl.n})${f}.`}
+    else if(free!==null&&free-dl.fixed>0){$('dayN').textContent='Stai usando i risparmi';$('dayT').textContent=`Lo stipendio è finito${f}. Ti restano ${eur(free-dl.fixed)} disponibili${ps?', salvadanai esclusi':''}. Prossima entrata il ${w}.`}
+    else{$('dayN').textContent=dl.left?`Sei sotto di ${eur(Math.abs(can))}`:'Hai speso tutto';$('dayT').textContent=free!==null?`Conto e contanti non bastano${f}${ps?', senza toccare i salvadanai':''}. Prossima entrata il ${w}.`:`Conto le entrate e le spese dall'ultima entrata fissa (${dl.n})${f}. La prossima è il ${w}.`}}
   if(document.activeElement!==$('pName'))$('pName').value=store.name;
   const IC=`<span class="ico" style="--c:#2b9a58"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>`,dd=x=>toDate(x).toLocaleDateString('it-IT',{day:'numeric',month:'long'});
   $('incT').textContent=incs.length?`${yr?'Nel '+P:cap(mName(cur))}: ${eur(sum(incs))}.`:`Nessuna entrata ${yr?'nel '+P:'a '.replace('a ',/^a/.test(mName(cur))?'ad ':'a ')+mName(cur)}.`;
@@ -599,11 +668,11 @@ function render(){
   $('fixAdd').textContent=fix.length===1?'Aggiungila':'Aggiungile';
 
   /* Contanti: avanzo dei mesi prima + prelievi del mese - spese in contanti già fatte */
-  const wds=[...Object.entries(store.wd).map(([id,v])=>({...v,id})),...Object.entries(store.inc).filter(([,v])=>v.cash&&v.date<=day(0)).map(([id,v])=>({...v,id,gift:1}))],w0=wds.map(x=>x.date).sort()[0],ce=all.filter(x=>x.pay==='Contanti'&&w0&&x.date>=w0&&x.date<=day(0));
-  const m0=cur+'-01',open=sum(wds.filter(x=>x.date<m0))-sum(ce.filter(x=>x.date<m0)),wm=inM(wds,cur).sort((a,b)=>b.date.localeCompare(a.date)),took=sum(wm.filter(x=>!x.extra&&!x.gift)),gift=sum(wm.filter(x=>x.gift)),plus=sum(wm.filter(x=>x.extra)),cm=inM(ce,cur),out=sum(cm),rest=open+took+gift+plus-out;
+  const wds=[...Object.entries(store.wd).map(([id,v])=>({...v,id})),...Object.entries(store.inc).filter(([,v])=>v.cash&&v.date<=day(0)).map(([id,v])=>({...v,id,gift:1})),...store.cadj.map(v=>({...v,start:1}))],w0=wds.map(x=>x.date).sort()[0],ce=all.filter(x=>x.pay==='Contanti'&&w0&&x.date>=w0&&x.date<=day(0));
+  const m0=cur+'-01',open=sum(wds.filter(x=>x.date<m0))-sum(ce.filter(x=>x.date<m0)),wm=inM(wds,cur).sort((a,b)=>b.date.localeCompare(a.date)),took=sum(wm.filter(x=>!x.extra&&!x.gift&&!x.start)),base=sum(wm.filter(x=>x.start)),gift=sum(wm.filter(x=>x.gift)),plus=sum(wm.filter(x=>x.extra)),cm=inM(ce,cur),out=sum(cm),rest=open+took+gift+plus+base-out;
   const act=w0&&w0.slice(0,7)<=cur&&!later;
   $('cashT').textContent=!act?'Quando prelevi contanti, segnalo qui: non conta come spesa. Poi, a ogni spesa in contanti, vedrai in cosa vanno quei soldi e quanti te ne restano.'
-    :[took?`Hai prelevato ${eur(took)}`:gift?`Hai ricevuto ${eur(gift)}`:'Nessun prelievo in questo mese',took&&gift?`e ricevuto ${eur(gift)}`:'',open>0?`e avevi ${eur(open)} dal mese prima`:open<0?`e il mese prima ne risultavano spesi ${eur(-open)} in più`:'',plus?`più ${eur(plus)} trovati contando`:''].filter(Boolean).join(' ')+'. '
+    :[took?`Hai prelevato ${eur(took)}`:gift?`Hai ricevuto ${eur(gift)}`:'Nessun prelievo in questo mese',took&&gift?`e ricevuto ${eur(gift)}`:'',open>0?`e avevi ${eur(open)} dal mese prima`:open<0?`e il mese prima ne risultavano spesi ${eur(-open)} in più`:'',plus?`più ${eur(plus)} trovati contando`:'',base>0?`più ${eur(base)} indicati nel saldo`:base<0?`meno ${eur(-base)} corretti nel saldo`:''].filter(Boolean).join(' ')+'. '
       +(rest<0?`Hai segnato ${eur(-rest)} in contanti più di quanti ne avevi: forse manca un prelievo.`:rest?`${live?'Ti restano':'Sono rimasti'} ${eur(rest)}: se in tasca ne ${live?'hai':'avevi'} meno, manca qualche spesa.`:'Li hai segnati tutti.');
   pocket=live&&act?rest:null;$('ctOpen').hidden=pocket===null||!$('ctForm').hidden;if(pocket===null)$('ctForm').hidden=true;else ctShow();
   const cb=Object.create(null);cm.forEach(x=>cb[x.cat]=(cb[x.cat]||0)+x.cents);
@@ -611,7 +680,7 @@ function render(){
   const cx=Math.max(...cr.map(x=>x[1]),1);
   $('cashBars').innerHTML=cr.map(([c,v],i)=>{const l=rest>0&&i===cr.length-1,k=l?'var(--sun)':look(c)[0];return`<div class="cat" style="--c:${k}">${l?'<span class="ico" style="color:#141a3a"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15v12H4zM4 7l11-3v3M15 13h4"/></svg></span>':ico(c)}<div><div><span>${esc(c)}</span><span>${eur(v)}</span></div><i style="width:${v/cx*100}%"></i></div></div>`}).join('');
   $('purse').hidden=$('purL').hidden=!act;$('purse').textContent=eur(rest);$('purL').textContent=live?'Dovresti avere in tasca':'In tasca a fine mese';
-  $('wds').innerHTML=wm.map(x=>x.gift?`<div><span style="padding:9px 0">${esc(x.name)} del ${esc(toDate(x.date).toLocaleDateString('it-IT',{day:'numeric',month:'long'}))}: ${eur(x.cents)}</span></div>`:`<div><span>${x.extra?'Contanti in più del':'Prelievo del'} ${esc(toDate(x.date).toLocaleDateString('it-IT',{day:'numeric',month:'long'}))}: ${eur(x.cents)}</span><button class="del" data-w="${esc(x.id)}" aria-label="Elimina ${x.extra?'contanti in più':'prelievo'}: ${eur(x.cents)}">×</button></div>`).join('');
+  $('wds').innerHTML=wm.filter(x=>!x.start).map(x=>x.gift?`<div><span style="padding:9px 0">${esc(x.name)} del ${esc(toDate(x.date).toLocaleDateString('it-IT',{day:'numeric',month:'long'}))}: ${eur(x.cents)}</span></div>`:`<div><span>${x.extra?'Contanti in più del':'Prelievo del'} ${esc(toDate(x.date).toLocaleDateString('it-IT',{day:'numeric',month:'long'}))}: ${eur(x.cents)}</span><button class="del" data-w="${esc(x.id)}" aria-label="Elimina ${x.extra?'contanti in più':'prelievo'}: ${eur(x.cents)}">×</button></div>`).join('');
 
   const by=Object.create(null),dc=Object.create(null),dp=Object.create(null);now.filter(past).forEach(x=>dc[x.cat]=(dc[x.cat]||0)+x.cents);prevs.forEach(x=>dp[x.cat]=(dp[x.cat]||0)+x.cents);
   now.forEach(x=>by[x.cat]=(by[x.cat]||0)+x.cents);
@@ -787,6 +856,63 @@ $('dueL').onclick=e=>{
   let n;change(s=>{if(!Object.values(s.inc).some(x=>x.src===id&&incM(x)===m))n=putInc(s,{cents:p.cents,name:p.n,date:dueOn(p,m),src:id,m})});
   if(n)toast(lsOk?`${p.n}: ${eur(p.cents)} aggiunti`:'Non salvata: il browser non ha spazio',()=>change(s=>{delete s.inc[n];s.gone[n]=Date.now()}));
 };
+/* Saldo, salvadanai, riepilogo del mese */
+const goProf=e=>{tab('bk');const h=$(e);if(h)scrollTo(0,h.getBoundingClientRect().top+scrollY-70)};
+$('money').onclick=()=>goProf('balT');
+const balOpen=()=>{const b=bankNow(),c=cashNow();$('bBank').value=b===null?'':(b<0?'-':'')+nf.format(Math.abs(b)/100);$('bCash').value=c===null?'':nf.format(Math.max(0,c)/100);$('bErr').hidden=true;$('balD').showModal();$('bBank').focus();$('bBank').select()};
+$('monSet').onclick=$('balUp').onclick=balOpen;
+$('bNo').onclick=()=>$('balD').close();$('balD').onclick=e=>{if(e.target===$('balD'))$('balD').close()};
+const snapUndo=b=>()=>change(s=>{const o=JSON.parse(b);for(const k of['start','cadj','pots'])s[k]=o[k]});
+$('balF').onsubmit=e=>{
+  e.preventDefault();
+  const raw=$('bBank').value.trim(),neg=/^[-−]/.test(raw),b=cents(raw.replace(/^[-−]\s*/,'')),ct=$('bCash').value.trim(),c=ct?cents(ct):0;
+  if(!(b>=0&&b<1e11)){$('bErr').textContent='Scrivi il saldo del conto, per esempio 3.180 oppure 0.';$('bErr').hidden=false;$('bBank').focus();return}
+  if(!(c>=0&&c<1e11)){$('bErr').textContent='Controlla i contanti: per esempio 70 oppure 0.';$('bErr').hidden=false;$('bCash').focus();return}
+  const was=JSON.stringify(store),t=day(0),had=!!store.start;$('balD').close();
+  const cur$=cashNow(),now$=cur$===null?-sum(items().filter(x=>x.pay==='Contanti'&&x.date===t)):cur$;
+  change(s=>{s.start={bank:neg?-b:b,date:t,at:Date.now()};if(cur$===null||c!==now$)s.cadj.push({cents:c-now$,date:t})});
+  toast(!lsOk?'Non salvato: il browser non ha spazio':had?'Saldo aggiornato':'Saldo impostato: da ora lo tengo io',snapUndo(was));
+};
+let pM=null;
+$('pB').innerHTML='';
+function potOpen(id,k){
+  const p=store.pots.find(x=>x.id===id);if(k!=='new'&&!p)return;pM={id,k};const put=k==='put';
+  $('pTit').textContent=put?p.n:p?'Modifica salvadanaio':'Nuovo salvadanaio';
+  $('pB').innerHTML='<option value="">Senza scadenza</option>'+[...new Set([p?.by,...Array.from({length:36},(_,i)=>addM(thisMonth(),i))].filter(Boolean))].sort().map(m=>`<option value="${m}">${esc(cap(mName(m)))}</option>`).join('');
+  $('pN').value=p?p.n:'';$('pC').value=put?(perMonth(p)?nf.format(perMonth(p)/100):''):p&&p.cents?nf.format(p.cents/100):'';$('pT').value=p?.target?nf.format(p.target/100):'';$('pB').value=p?.by||'';
+  $('pCL').textContent=put?'Quanto, in euro':"Quanto c'è già";
+  for(const x of['pNB','pTB','pBB'])$(x).hidden=put;$('pCB').className=put?'':'half';
+  $('pOut').hidden=!put;$('pDel').hidden=k!=='edit';$('pOk').textContent=put?'Metti da parte':'Salva';$('pErr').hidden=true;
+  $('pInfo').hidden=!put;if(put)$('pInfo').textContent=`Adesso ci sono ${eur(p.cents)}. I soldi restano sul conto: cambia solo quanto puoi spendere.`;
+  $('potD').showModal();$(put?'pC':'pN').focus();if(put)$('pC').select();
+}
+$('potNew').onclick=()=>potOpen(null,'new');
+$('pots').onclick=e=>{const a=e.target.closest('[data-pe]'),b=e.target.closest('[data-pp]');if(a)potOpen(a.dataset.pe,'edit');else if(b)potOpen(b.dataset.pp,'put')};
+$('pNo').onclick=()=>$('potD').close();$('potD').onclick=e=>{if(e.target===$('potD'))$('potD').close()};
+const pBad=t=>{$('pErr').textContent=t;$('pErr').hidden=false};
+function move(sign){
+  const c=cents($('pC').value.trim()),p=store.pots.find(x=>x.id===pM.id);if(!p)return $('potD').close();
+  if(!(c>0&&c<1e11))return pBad('Scrivi un importo valido, per esempio 50.');
+  if(sign<0&&c>p.cents)return pBad(`Dentro ci sono solo ${eur(p.cents)}.`);
+  const was=JSON.stringify(store),b=bankNow(),fr=b===null?null:b+(cashNow()||0)-potSum();
+  if(sign>0&&fr!==null&&c>fr)return pBad(`Puoi mettere al massimo ${eur(Math.max(0,fr))}: è quello che hai disponibile.`);
+  $('potD').close();change(s=>{const q=s.pots.find(x=>x.id===pM.id);if(q){q.cents+=sign*c;q.log.push({date:day(0),cents:sign*c})}});
+  toast(!lsOk?'Non salvato: il browser non ha spazio':sign>0?(p.target&&p.cents<p.target&&p.cents+c>=p.target?`${p.n}: obiettivo raggiunto!`:`${eur(c)} messi in ${p.n}`):`${eur(c)} tolti da ${p.n}`,snapUndo(was));
+}
+$('pOut').onclick=()=>move(-1);
+$('potF').onsubmit=e=>{
+  e.preventDefault();if(pM.k==='put')return move(1);
+  const n=$('pN').value.trim(),a=$('pC').value.trim(),g=$('pT').value.trim(),c=a?cents(a):0,t=g?cents(g):0;
+  if(!n){pBad('Scrivi a cosa serve.');$('pN').focus();return}
+  if(!(c>=0&&c<1e11)||!(t>=0&&t<1e11))return pBad('Controlla gli importi: per esempio 600 oppure 600,50.');
+  if($('pB').value&&!t)return pBad('Per avere una scadenza serve anche un obiettivo.');
+  $('potD').close();const was=JSON.stringify(store);
+  change(s=>{const v={n,cents:c,target:t,by:$('pB').value};if(pM.k==='edit'){const q=s.pots.find(x=>x.id===pM.id);if(q)Object.assign(q,v)}else s.pots.push({id:uid(),...v,log:[]})});
+  toast(!lsOk?'Non salvato: il browser non ha spazio':pM.k==='edit'?'Salvadanaio modificato':'Salvadanaio creato',snapUndo(was));
+};
+$('pDel').onclick=()=>{const was=JSON.stringify(store),id=pM.id;$('potD').close();change(s=>{s.pots=s.pots.filter(x=>x.id!==id)});toast('Salvadanaio eliminato: i soldi tornano disponibili',snapUndo(was))};
+$('recapOk').onclick=()=>{const m=$('recap').dataset.m;change(s=>{s.skip.recap=m})};
+$('recapGo').onclick=()=>{const m=$('recap').dataset.m;change(s=>{s.skip.recap=m});go(m)};
 /* Limiti */
 $('limOpen').onclick=()=>{
   $('lTxt').textContent=`Quanto vuoi spendere al massimo ogni mese, da ${mName(cur)} in poi. Lascia vuoto per non avere limiti.`;$('lErr').hidden=true;
@@ -960,7 +1086,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(table('\t'))
 $('dl').onclick=async()=>{try{await downloads.save({filename:'spese-'+span()+'.csv',data:'\ufeff'+table(';')})}catch{toast('File non scaricato')}};
 
 /* Backup */
-const dump=()=>JSON.stringify({app:'spese-del-mese',items:store.items,wd:store.wd,inc:store.inc,pay:store.pay,name:store.name,cats:store.cats,lims:store.lims,bud:store.bud,skip:store.skip,gone:store.gone});
+const dump=()=>JSON.stringify({app:'spese-del-mese',items:store.items,wd:store.wd,inc:store.inc,pay:store.pay,name:store.name,start:store.start,cadj:store.cadj,pots:store.pots,cats:store.cats,lims:store.lims,bud:store.bud,skip:store.skip,gone:store.gone});
 const saved=()=>change(s=>{s.backup=Date.now()});
 $('bkLater').onclick=()=>change(s=>{s.snooze=Date.now()+7*864e5});
 $('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(dump());saved();toast('Backup copiato: incollalo in una nota o in una mail')}catch{toast('Il browser non ha permesso la copia')}};
@@ -979,6 +1105,8 @@ $('bkForm').onsubmit=async e=>{
     for(const id in b.items){const v=b.items[id];if(map.has(v.cat))v.cat=map.get(v.cat)}
     for(const p of b.pay)if(!s.pay.some(x=>x.id===p.id))s.pay.push(p);
     if(!s.name)s.name=b.name;
+    if(!s.start&&b.start){s.start=b.start;if(!s.cadj.length)s.cadj=b.cadj}
+    for(const p of b.pots)if(!s.pots.some(x=>x.id===p.id))s.pots.push(p);
     for(const t of['items','wd','inc'])for(const id in b[t]){const v=b[t][id],h=s[t][id];
       if(!h&&s.gone[id]>=v.up&&!all)gone++;
       else if(!h){s[t][id]=v;delete s.gone[id];delete s.trash[id];add++}
@@ -992,6 +1120,7 @@ $('bkForm').onsubmit=async e=>{
 /* Versioni: a ogni aggiornamento aggiungi una riga in cima a NEWS */
 const UPD=true;
 const NEWS=[
+{v:'1.6',d:'2026-12-28',t:['Saldo: scrivi una volta quanto hai su conto e contanti, poi lo aggiorna l\'app','Se spendi più dello stipendio, vedi quanto prendi dai risparmi','Salvadanai per le emergenze e per gli obiettivi','Riepilogo in breve quando finisce un mese']},
 {v:'1.5.1',d:'2026-12-28',t:['Carattere nuovo, più grande e leggibile','iPhone: il campo della data non esce più dalla finestra']},
 {v:'1.5',d:'2026-12-28',t:['Quanto puoi spendere al giorno fino alla prossima busta paga, tolte le spese fisse','Backup in un tocco: su iPhone lo salvi in File o iCloud','Dal pulsante + puoi segnare anche un\'entrata','Le entrate in contanti finiscono anche nella scheda Contanti']},
 {v:'1.4.1',d:'2026-12-28',t:['Stipendio arrivato in anticipo: non viene più chiesto due volte','La spesa lasciata a metà resta anche se ne modifichi un\'altra','Se chiudi una modifica senza salvare, puoi riprenderla']},

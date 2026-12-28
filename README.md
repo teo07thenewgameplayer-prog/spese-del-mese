@@ -25,6 +25,10 @@ App per registrare le spese e capire dove vanno i soldi.
 
 [Guarda il video di un minuto](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/video/guida.mp4). Il manuale completo è nell'app: **Profilo → Come si usa**.
 
+## Languages
+
+Italiano, English, Français, Deutsch, Español. Language and currency are chosen the first time you open the app and can be changed in the Profile. Expenses stay on your device: no account, nothing is sent online.
+
 ## Dove stanno i dati
 
 Solo sul dispositivo. Nessuna spesa viene inviata online o salvata in questo repository. Fai un backup dalla scheda **Profilo** ogni tanto, e sempre prima di cambiare telefono.

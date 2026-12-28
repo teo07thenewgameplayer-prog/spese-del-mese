@@ -1,6 +1,10 @@
 # Spese del mese
 
-App per registrare le spese e capire dove vanno i soldi. Si installa dal browser e funziona anche senza internet.
+App per registrare le spese e capire dove vanno i soldi.
+
+## [Apri l'app](https://teo07thenewgameplayer-prog.github.io/spese-del-mese/)
+
+È gratuita, non serve registrarsi e non c'è nulla da scaricare da questa pagina: si apre dal link qui sopra e si aggiunge alla schermata Home. Funziona anche senza internet.
 
 - Spese con categoria, carta o contanti, nota e data
 - Prelievi, per vedere in cosa finiscono i contanti

@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Spese del mese",
+  "short_name": "Spese",
+  "description": "Registra le spese e scopri dove vanno i soldi ogni mese.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f4bff",
+  "theme_color": "#1f4bff",
+  "icons": [
+    {"src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icone/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

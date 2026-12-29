@@ -55,7 +55,7 @@ You can change both at any time in your Profile.
 
 Your expenses stay on your device. They aren't sent anywhere or saved in this repository, and the app isn't connected to your bank.
 
-This also means nobody can recover them for you. If you lose your phone or clear the browser's data, they're gone, so make a backup from your **Profile** now and then, and always before changing phone. You can protect the backup with a password (AES-256 encryption).
+This also means nobody can recover them for you. If you lose your phone, delete the app's icon or clear the browser's data, they're gone. Every week, if there's something new, the app shows a button to save a backup file in one tap. Always make one before changing phone. You can protect the backup with a password (AES-256 encryption).
 
 A security policy in the page means the app can only contact its own site.
 
